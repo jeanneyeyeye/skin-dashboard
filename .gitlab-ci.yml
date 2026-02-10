@@ -1,0 +1,38 @@
+# GitLab Pages 部署配置文件
+# 此配置用于将静态网站部署到 GitLab Pages
+
+# 定义部署阶段
+stages:
+  - deploy
+
+# Pages 部署任务
+pages:
+  stage: deploy
+  
+  # 使用轻量级的 Alpine 镜像
+  image: alpine:latest
+  
+  # 部署脚本
+  script:
+    - echo "开始部署 Dashboard 到 GitLab Pages..."
+    - echo "项目目录结构："
+    - ls -la
+    - echo "Public 目录内容："
+    - ls -la public/
+    - echo "部署完成！"
+  
+  # 制品配置（GitLab Pages 会自动发布 public 目录的内容）
+  artifacts:
+    paths:
+      - public
+    expire_in: 30 days
+  
+  # 仅在推送到 main 或 master 分支时触发部署
+  only:
+    - main
+    - master
+  
+  # 可选：添加缓存以加速构建
+  cache:
+    paths:
+      - public/
